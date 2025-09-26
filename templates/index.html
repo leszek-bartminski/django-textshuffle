@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <title>Text Shuffle</title>
+  </head>
+  <body>
+    <h1>Wyślij plik .txt</h1>
+
+    <!-- Show error if user uploads wrong file type -->
+    {% if error %}
+      <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <!-- Form to upload a file -->
+    <!-- method="post" -> we send data securely (not in URL) -->
+    <!-- enctype="multipart/form-data" -> required when sending files -->
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %} <!-- CSRF protection required by Django for POST forms -->
+
+      <!-- File input (only .txt allowed) -->
+      <input type="file" name="file" accept=".txt" required>
+
+      <!-- Submit button -->
+      <button type="submit">Przetwórz</button>
+    </form>
+  </body>
+</html>
